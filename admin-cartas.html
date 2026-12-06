@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Caixa de correspondências | Depois da Porta</title>
+
+    <link rel="stylesheet" href="admin-cartas.css">
+</head>
+
+<body>
+
+    <main class="cartas-container">
+
+        <header class="cartas-cabecalho">
+            <span class="cartas-simbolo">✉</span>
+            <p class="cartas-identidade">DEPOIS DA PORTA</p>
+
+            <h1>Caixa de correspondências</h1>
+
+            <p class="cartas-frase">
+                Palavras que encontraram um lugar
+                do outro lado da porta.
+            </p>
+        </header>
+
+        <!-- Área de autenticação -->
+
+        <section id="login-cartas" class="login-cartas">
+
+            <h2>Acesso reservado</h2>
+
+            <form id="form-login-cartas">
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email"
+                       autocomplete="username" required>
+
+                <label for="senha">Senha</label>
+                <input type="password" id="senha"
+                       autocomplete="current-password" required>
+
+                <button type="submit" id="entrar-cartas" disabled>
+                    Destrancar a caixa
+                </button>
+
+                <p id="mensagem-login" role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Painel administrativo -->
+
+        <section id="painel-cartas" hidden>
+
+            <nav class="cartas-navegacao">
+                <a href="admin-visual.html">
+                    ← Observatório de Visitas
+                </a>
+
+                <button type="button" id="sair-cartas">
+                    Sair
+                </button>
+            </nav>
+
+            <!-- Contadores -->
+
+            <div class="cartas-contadores">
+
+                <article class="contador">
+                    <span>✉</span>
+                    <strong id="total-novas">0</strong>
+                    <p>Novas</p>
+                </article>
+
+                <article class="contador">
+                    <span>✓</span>
+                    <strong id="total-respondidas">0</strong>
+                    <p>Respondidas</p>
+                </article>
+
+                <article class="contador">
+                    <span>▣</span>
+                    <strong id="total-arquivadas">0</strong>
+                    <p>Arquivadas</p>
+                </article>
+
+            </div>
+
+            <!-- Filtros -->
+
+            <div class="cartas-filtros">
+
+                <button type="button" data-filtro="todas"
+                        class="ativo">Todas</button>
+
+                <button type="button" data-filtro="nova">
+                    Novas
+                </button>
+
+                <button type="button" data-filtro="respondida">
+                    Respondidas
+                </button>
+
+                <button type="button" data-filtro="arquivada">
+                    Arquivadas
+                </button>
+
+                <select id="filtro-tipo"
+                        aria-label="Filtrar categoria">
+
+                    <option value="todos">Todas as categorias</option>
+                    <option value="sugestao">Sugestões</option>
+                    <option value="pergunta">Perguntas</option>
+                    <option value="elogio">Elogios</option>
+                    <option value="critica">Críticas</option>
+                    <option value="erro">Erros</option>
+                    <option value="recado">Recados</option>
+                    <option value="outro">Outros</option>
+
+                </select>
+
+            </div>
+
+            <p id="status-cartas" role="status"></p>
+
+            <!-- Lista de correspondências -->
+
+            <div id="lista-cartas"></div>
+
+            <!-- Caixa vazia -->
+
+            <div id="caixa-vazia" class="caixa-vazia" hidden>
+
+                <div class="envelope-decorativo" aria-hidden="true">
+                    <div class="envelope-aba"></div>
+                    <div class="envelope-selo">✦</div>
+                </div>
+
+                <h2>O silêncio ainda mora aqui.</h2>
+
+                <p>Nenhuma correspondência recebida por enquanto.</p>
+
+            </div>
+
+        </section>
+
+        <footer class="cartas-rodape">
+            Correspondências privadas · Acesso restrito
+        </footer>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin-cartas.js"></script>
+
+</body>
+</html>

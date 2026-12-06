@@ -44,6 +44,8 @@
 
     <link rel="stylesheet"
     href="style.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
 </head>
 
 <body>
@@ -144,7 +146,174 @@
     </div>
 
 </section>
+<!-- CARTAS À PORTA -->
+<section class="cartas-porta" id="cartas">
 
+    <div class="cartas-envelope" aria-hidden="true">
+        <div class="envelope-corpo"></div>
+        <div class="envelope-aba"></div>
+        <div class="envelope-selo">✦</div>
+    </div>
+
+    <p class="cartas-subtitulo">
+        CORRESPONDÊNCIAS
+    </p>
+
+    <h2>Cartas à porta</h2>
+
+    <p class="cartas-frase">
+        Nem toda visita precisa terminar em silêncio.
+    </p>
+
+    <p class="cartas-descricao">
+        Tem alguma pergunta, sugestão ou simplesmente
+        algo que gostaria de me dizer?
+        Deixe uma carta do outro lado da porta.
+    </p>
+
+    <div class="cartas-acoes">
+
+        <button type="button" id="escrever-carta" disabled>
+            ✉ Escrever uma carta
+        </button>
+
+        <button type="button" id="consultar-carta" disabled>
+            Consultar minha resposta
+        </button>
+
+    </div>
+<!-- FORMULÁRIO DE CORRESPONDÊNCIA -->
+
+<div class="cartas-formulario" id="formulario-carta" hidden>
+
+    <h3>Escreva sua carta</h3>
+
+    <p class="cartas-introducao">
+        Algumas palavras merecem encontrar um destino.
+    </p>
+
+    <form id="form-enviar-carta">
+
+        <label for="carta-nome">
+            Seu nome ou apelido (opcional)
+        </label>
+
+        <input
+            type="text"
+            id="carta-nome"
+            maxlength="60"
+            placeholder="Como gostaria de ser chamado?"
+        >
+
+        <label for="carta-tipo">
+            Tipo de correspondência
+        </label>
+
+        <select id="carta-tipo" required>
+            <option value="">Selecione uma opção</option>
+            <option value="sugestao">Sugestão</option>
+            <option value="pergunta">Pergunta</option>
+            <option value="elogio">Elogio</option>
+            <option value="critica">Crítica</option>
+            <option value="erro">Reportar um erro</option>
+            <option value="recado">Deixar um recado</option>
+            <option value="outro">Outro assunto</option>
+        </select>
+
+        <label for="carta-mensagem">
+            Sua mensagem
+        </label>
+
+        <textarea
+            id="carta-mensagem"
+            rows="6"
+            minlength="5"
+            maxlength="2000"
+            placeholder="O que gostaria de deixar do outro lado da porta?"
+            required
+        ></textarea>
+
+        <p class="cartas-aviso">
+            Não inclua senhas, documentos ou informações
+            pessoais sensíveis na sua mensagem.
+        </p>
+
+        <div class="cartas-acoes">
+
+            <button type="submit" id="enviar-carta" disabled>
+                ✉ Lacrar e enviar carta
+            </button>
+
+            <button type="button" id="cancelar-carta">
+                Cancelar
+            </button>
+
+        </div>
+
+        <div id="turnstile-envio"></div>
+        <p id="carta-status" role="status"></p>
+
+    </form>
+
+</div>
+<div class="cartas-formulario" id="formulario-consulta" hidden>
+
+    <h3>Consulte sua correspondência</h3>
+
+    <p class="cartas-introducao">
+        Algumas palavras encontram o caminho de volta.
+    </p>
+
+    <form id="form-consultar-carta">
+
+        <label for="codigo-consulta">Seu código secreto</label>
+
+        <input type="password"
+               id="codigo-consulta"
+               maxlength="64"
+               minlength="64"
+               autocomplete="off"
+               spellcheck="false"
+               placeholder="Insira o código recebido"
+               required>
+
+        <div id="turnstile-consulta"></div>
+
+        <div class="cartas-acoes">
+
+            <button type="submit" id="buscar-resposta" disabled>
+                ✉ Consultar correspondência
+            </button>
+
+            <button type="button" id="cancelar-consulta">
+                Fechar
+            </button>
+
+        </div>
+
+        <p id="consulta-status" role="status"></p>
+
+    </form>
+
+    <div id="resultado-consulta" hidden></div>
+
+</div>
+    <p class="cartas-privacidade">
+    
+    Correspondências privadas · Identificação opcional
+    <br><br>
+    As mensagens são armazenadas no Supabase e podem
+    ser lidas pela administração do site.
+    Utilizamos o Cloudflare Turnstile para prevenir
+    abusos e envios automatizados.
+    <br><br>
+    Não envie informações pessoais sensíveis.
+    Guarde seu código secreto: qualquer pessoa que
+    o possua poderá consultar sua correspondência.
+    O código não poderá ser recuperado.
+    </p>
+
+</section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
 
