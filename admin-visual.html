@@ -98,12 +98,18 @@ tbody tr:last-child td { border-bottom: 0; }
   .card-estatistica { padding: 14px; }
   .card-estatistica strong { font-size: 24px; }
 }
+
+.login-admin[hidden],
+#painel-visitas[hidden] {
+    display: none !important;
+}
+
 </style>
 </head>
 
 <body>
     <main class="painel-admin">
-        <section class="login-admin">
+        <section class="login-admin hidden">
             <p class="pequeno-titulo">ÁREA RESTRITA</p>
 
             <h1>Bem-vinda de volta.</h1>
@@ -189,7 +195,14 @@ tbody tr:last-child td { border-bottom: 0; }
         <option value="proprios">Somente meus acessos</option>
     </select>
 </div>
-    <button id="botao-sair" class="botao-entrar">
+<button type="button" id="botao-atualizar" class="botao-entrar">
+    ↻ Atualizar dados
+</button>
+
+<p id="ultima-atualizacao" style="font-size: 0.85rem; opacity: 0.75;">
+    Última atualização: —
+</p>    
+<button id="botao-sair" class="botao-entrar">
         Sair do painel
     </button>
 <a href="admin-cartas.html"
@@ -424,6 +437,9 @@ if (!tbody) return;
                 mensagemLogin.textContent = 'Erro ao carregar estatísticas.';
                 return;
             }
+            document.getElementById('ultima-atualizacao').textContent =
+    'Última atualização: ' +
+    new Date().toLocaleString('pt-BR');
 
             const { data: proprios, error: erroProprios } = await supabaseClient
     .from('visitantes_proprios')
@@ -656,6 +672,43 @@ document.querySelector('#filtro-acessos')
             document.querySelector('#painel-visitas').hidden = false;
             await carregarEstatisticas();
         });
+
+        document.getElementById('botao-atualizar').addEventListener('click', async function () {
+    this.disabled = true;
+    this.textContent = 'Atualizando...';
+
+    try {
+        await carregarEstatisticas();
+    } finally {
+        this.disabled = false;
+        this.textContent = '↻ Atualizar dados';
+    }
+});
+async function restaurarSessao() {
+    const login = document.querySelector('.login-admin');
+    const painel = document.querySelector('#painel-visitas');
+
+    try {
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error || data.user?.id !== 'a4e7b72f-b72c-42fb-8ffd-da5e0edc86f3') {
+            login.hidden = false;
+            return;
+        }
+
+        login.hidden = true;
+        painel.hidden = false;
+
+        await carregarEstatisticas();
+
+    } catch (error) {
+        console.error('Erro ao restaurar sessão:', error);
+        painel.hidden = true;
+        login.hidden = false;
+    }
+}
+
+restaurarSessao();
 
         document.querySelector('#botao-sair').addEventListener('click', async function () {
             await supabaseClient.auth.signOut();
