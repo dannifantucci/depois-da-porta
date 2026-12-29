@@ -1,0 +1,204 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Ateliê de Palavras | Depois da Porta</title>
+
+    <link rel="stylesheet" href="admin-textos.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="admin-textos.js"></script>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <span class="marca">DEPOIS DA PORTA</span>
+        <div class="simbolo" aria-hidden="true">🪶</div>
+        <h1>Ateliê de Palavras</h1>
+        <p>Um espaço onde pensamentos encontram palavras.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Área de autenticação -->
+
+        <section id="login-textos" class="cartao">
+
+            <h2>Entre no seu ateliê</h2>
+
+            <form id="form-login-textos">
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email"
+                    autocomplete="username" required>
+
+                <label for="senha">Senha</label>
+                <input type="password" id="senha"
+                    autocomplete="current-password" required>
+
+                <button type="submit" id="entrar-textos" disabled>
+                    Entrar
+                </button>
+
+                <p id="mensagem-login" role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Painel administrativo -->
+
+        <section id="painel-textos" hidden>
+
+            <nav class="navegacao">
+                <a href="admin-visual.html">Observatório</a>
+                <a href="admin-cartas.html">Correspondências</a>
+                <button type="button" id="sair-textos">Sair</button>
+            </nav>
+
+            <!-- Indicadores -->
+
+            <section class="indicadores">
+
+                <div class="indicador">
+                    <span>Total de textos</span>
+                    <strong id="total-textos">0</strong>
+                </div>
+
+                <div class="indicador">
+                    <span>Rascunhos</span>
+                    <strong id="total-rascunhos">0</strong>
+                </div>
+
+                <div class="indicador">
+                    <span>Publicados</span>
+                    <strong id="total-publicados">0</strong>
+                </div>
+
+                <div class="indicador">
+                    <span>Agendados</span>
+                    <strong id="total-agendados">0</strong>
+                </div>
+
+            </section>
+
+            <!-- Editor de publicações -->
+
+            <section class="cartao">
+
+                <h2 id="titulo-editor">Uma nova história</h2>
+                <p>Permita que suas palavras encontrem um lugar.</p>
+
+                <form id="form-publicacao">
+
+                    <input type="hidden" id="publicacao-id">
+
+                    <label for="titulo">Título</label>
+                    <input type="text" id="titulo" required
+                        placeholder="Dê um nome à sua história">
+
+                    <label for="slug">Endereço do texto (slug)</label>
+                    <input type="text" id="slug" required
+                        pattern="[a-z0-9]+(-[a-z0-9]+)*"
+                        placeholder="nome-da-publicacao">
+
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria">
+                        <option value="textos">Textos</option>
+                        <option value="recomecos">Recomeços</option>
+                        <option value="gatos">Gatos</option>
+                    </select>
+
+                    <label for="resumo">Resumo</label>
+                    <textarea id="resumo" rows="3"
+                        placeholder="Uma pequena apresentação do texto"></textarea>
+
+                    <label for="imagem-url">Imagem de capa (opcional)</label>
+                    <input type="url" id="imagem-url"
+                        placeholder="https://...">
+
+                    <label for="conteudo">Seu texto</label>
+                    <textarea id="conteudo" rows="18" required
+                        placeholder="Era uma vez..."></textarea>
+
+                    <div class="contagem">
+                        <span id="contador-palavras">0 palavras</span>
+                    </div>
+
+                    <label for="data-publicacao">
+                        Data e hora de publicação (opcional)
+                    </label>
+                    <input type="datetime-local" id="data-publicacao">
+
+                    <div class="acoes-editor">
+
+                        <button type="submit" id="salvar-rascunho"
+                            value="rascunho">
+                            Salvar rascunho
+                        </button>
+
+                        <button type="submit" id="publicar-texto"
+                            value="publicado">
+                            Publicar
+                        </button>
+
+                        <button type="button" id="cancelar-edicao" hidden>
+                            Cancelar edição
+                        </button>
+
+                    </div>
+
+                    <p id="mensagem-editor" role="status"></p>
+
+                </form>
+
+            </section>
+
+            <!-- Biblioteca de publicações -->
+
+            <section class="cartao">
+
+                <h2>Minhas palavras</h2>
+                <p>Histórias escritas e histórias que ainda esperam pelo mundo.</p>
+
+                <div class="filtros">
+
+                    <label for="filtro-status">Filtrar publicações</label>
+
+                    <select id="filtro-status">
+                        <option value="todos">Todas</option>
+                        <option value="rascunho">Rascunhos</option>
+                        <option value="publicado">Publicados</option>
+                        <option value="agendado">Agendados</option>
+                    </select>
+
+                    <button type="button" id="atualizar-lista">
+                        Atualizar
+                    </button>
+
+                </div>
+
+                <p id="mensagem-lista" role="status"></p>
+
+                <div id="lista-publicacoes"></div>
+
+                <p id="lista-vazia" hidden>
+                    Nenhuma história por aqui ainda...
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Depois da Porta · Ateliê de Palavras
+    </footer>
+
+</body>
+</html>

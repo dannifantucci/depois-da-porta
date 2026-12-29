@@ -1910,3 +1910,114 @@ justify-content: center;
         transition: none;
     }
 }
+
+/* PUBLICAÇÕES DO ATELIÊ */
+
+.publicacoes-recentes {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.publicacoes-recentes > h2 {
+    text-align: center;
+    color: #654b78;
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+#publicacoes-publicas {
+    display: grid;
+    gap: 24px;
+}
+
+.card-publicacao {
+    background: #fcf9fd;
+    border: 1px solid #e2d8e9;
+    border-radius: 18px;
+    padding: clamp(20px, 5vw, 35px);
+    box-shadow: 0 5px 20px rgba(80, 50, 100, 0.05);
+    overflow-wrap: anywhere;
+}
+
+.card-publicacao h3 {
+    color: #594168;
+    font-size: 1.6rem;
+    font-weight: normal;
+    margin: 0 0 10px;
+}
+
+.card-publicacao time {
+    color: #82758c;
+    font-size: 0.85rem;
+}
+
+.card-publicacao p {
+    color: #65596e;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.card-publicacao summary {
+    color: #76538e;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 10px 0;
+}
+
+.card-publicacao summary:hover {
+    text-decoration: underline;
+}
+
+.conteudo-publicacao {
+    white-space: pre-wrap;
+    font-size: 1.08rem;
+    line-height: 1.9;
+    color: #493e50;
+    margin-top: 25px;
+    text-align: left;
+}
+
+#mensagem-publicacoes {
+    text-align: center;
+    font-style: italic;
+    color: #82758c;
+}
+
+#mensagem-publicacoes:empty {
+    display: none;
+}
+/* HARMONIZAÇÃO DAS PUBLICAÇÕES */
+
+.publicacoes-recentes > h2 {
+    color: #c5addb;
+}
+
+.card-publicacao {
+    background: #151219;
+    border-color: #34293e;
+}
+
+.card-publicacao h3 {
+    color: #d8c2e9;
+}
+
+.card-publicacao time {
+    color: #ad9db9;
+}
+
+.card-publicacao p {
+    color: #c7bdcf;
+}
+
+.card-publicacao summary {
+    color: #c5a5e0;
+}
+
+.conteudo-publicacao {
+    color: #ded5e5;
+}
+
+#mensagem-publicacoes {
+    color: #ad9db9;
+}

@@ -456,3 +456,77 @@ if (formConsultarCarta) {
     });
 
 }
+// PUBLICAÇÕES DO ATELIÊ
+
+async function carregarPublicacoesPublicas() {
+    const lista = document.getElementById("publicacoes-publicas");
+    const mensagem = document.getElementById("mensagem-publicacoes");
+
+    if (!lista || !mensagem) return;
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("publicacoes")
+            .select("titulo, slug, resumo, conteudo, publicado_em")
+            .eq("status", "publicado")
+            .lte("publicado_em", new Date().toISOString())
+            .order("publicado_em", { ascending: false });
+
+        if (error) throw error;
+
+        lista.replaceChildren();
+
+        if (!data.length) {
+            mensagem.textContent =
+                "Algumas histórias ainda estão sendo escritas...";
+            return;
+        }
+
+        mensagem.textContent = "";
+
+        for (const publicacao of data) {
+            const artigo = document.createElement("article");
+            artigo.className = "card-publicacao";
+            artigo.id = publicacao.slug;
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = publicacao.titulo;
+
+            const dataTexto = document.createElement("time");
+            dataTexto.dateTime = publicacao.publicado_em;
+            dataTexto.textContent = new Date(
+                publicacao.publicado_em
+            ).toLocaleDateString("pt-BR");
+
+            const resumo = document.createElement("p");
+            resumo.textContent = publicacao.resumo || "";
+
+            const detalhes = document.createElement("details");
+
+            const abrir = document.createElement("summary");
+            abrir.textContent = "Continuar lendo";
+
+            const conteudo = document.createElement("div");
+            conteudo.className = "conteudo-publicacao";
+            conteudo.textContent = publicacao.conteudo;
+
+            detalhes.append(abrir, conteudo);
+            artigo.append(titulo, dataTexto, resumo, detalhes);
+            lista.appendChild(artigo);
+        }
+
+    } catch (erro) {
+        console.error("Erro ao carregar publicações:", erro);
+        mensagem.textContent =
+            "Não foi possível carregar as histórias.";
+    }
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        carregarPublicacoesPublicas
+    );
+} else {
+    carregarPublicacoesPublicas();
+}
