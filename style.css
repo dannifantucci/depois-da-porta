@@ -2021,3 +2021,38 @@ justify-content: center;
 #mensagem-publicacoes {
     color: #ad9db9;
 }
+
+/* =================================
+   DEDICATÓRIA — PÁGINA SOBRE
+================================= */
+
+.sobre-dedicatoria {
+    max-width: 650px;
+    margin: 60px auto 40px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.dedicatoria-ornamento {
+    color: #a89982;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.dedicatoria-destinatario {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+    opacity: 0.75;
+    margin-bottom: 12px;
+}
+
+.dedicatoria-frase {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto;
+}
