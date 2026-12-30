@@ -210,6 +210,9 @@ tbody tr:last-child td { border-bottom: 0; }
    style="display: inline-block; text-decoration: none; margin-bottom: 28px;">
     ✉ Caixa de correspondências
 </a>
+<a href="admin-textos.html" class="botao-entrar">
+    🪶 Ateliê de Palavras
+</a>
     <section class="detalhes-visitas">
 
         <h3>Visitas por página</h3>
@@ -568,8 +571,7 @@ origem: v.ambiente === 'local'
 
             const tbodyVisitantes = document.querySelector('#tabela-visitantes');
             tbodyVisitantes.replaceChildren();
-            Object.entries(visitantes).sort((a,b) => b[1].total-a[1].total).forEach(([id,d]) => {
-                const tr = document.createElement('tr');
+Object.entries(visitantes).sort((a,b) => new Date(b[1].ultima) - new Date(a[1].ultima)).forEach(([id,d]) => {                const tr = document.createElement('tr');
                 [id.substring(0,8), d.total,
                  new Date(d.primeira).toLocaleString('pt-BR'),
                  new Date(d.ultima).toLocaleString('pt-BR'),
